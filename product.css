@@ -1,0 +1,328 @@
+
+
+/* small safety only apply if variables exist */
+:root {
+  --pf-accent-start: var(--blue, #4f6bff);
+  --pf-accent-end: var(--purple, #6d4dff);
+  --pf-bg: rgba(255,255,255,0.02);
+}
+
+/* HERO LAYOUT (two column on deasktop, stscked on mobile) */
+.product-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
+  align-items: center;
+  padding: 110px 96px 60px;
+}
+
+.product-hero .hero-text .lead { color: var(--text-soft); margin: 12px 0 18px; }
+
+.hero-ctas { display:flex; gap:12px; margin-top:16px; }
+.ghost-btn {
+  padding:12px 18px;
+  border-radius:999px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.06);
+  color:var(--text-soft);
+  text-decoration:none;
+}
+
+/* preview mock */
+.hero-preview { display:flex; flex-direction:column; gap:14px; align-items:center; }
+.mock-window {
+  width:100%;
+  max-width:420px;
+  background: #07030f;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,0.04);
+  overflow:hidden;
+}
+.mock-toolbar { height:28px; display:flex; align-items:center; gap:8px; padding:6px; }
+.mock-toolbar span { width:10px; height:10px; background:rgba(255,255,255,0.06); border-radius:50%; display:inline-block; }
+
+/* pill nav */
+.product-nav { background: var(--pf-bg); border-top:1px solid rgba(255,255,255,0.03); border-bottom:1px solid rgba(255,255,255,0.03); }
+.product-nav .nav-row { display:flex; justify-content:center; gap:12px; padding:20px 24px; flex-wrap:wrap; }
+.product-nav .pill {
+  padding:10px 20px;
+  border-radius:999px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,0.04);
+  color:var(--text-soft);
+  cursor:pointer;
+  transition: all .22s ease;
+  font-weight:600;
+}
+.product-nav .pill:hover { background: linear-gradient(135deg, var(--pf-accent-start), var(--pf-accent-end)); color:#000; transform:translateY(-3px); }
+
+/* sections */
+.section { padding:64px 96px; }
+.section.alt { background: rgba(255,255,255,0.01); }
+.section-inner { max-width:1100px; margin:0 auto; }
+
+/* headings */
+.section h2 { font-size:1.9rem; margin-bottom:12px; }
+.section .section-lead { color:var(--text-soft); margin-bottom:22px; }
+
+/* feature grid */
+.feature-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:18px; margin-top:20px; }
+.feature { background: rgba(255,255,255,0.03); padding:18px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); }
+
+/* tiles & grid */
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; }
+.tile, .chart-card { background: rgba(255,255,255,0.03); padding:18px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); }
+
+/* integrations list */
+.integration-list { list-style:none; display:grid; gap:10px; max-width:700px; color:var(--text-soft); padding-left:0; }
+
+/* analytics small cards */
+.analytics-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:16px; }
+
+/* trust logos */
+.trust-logos { display:flex; gap:18px; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:18px; }
+.trust-logos img { height:28px; opacity:0.9; filter:grayscale(1) contrast(.9); }
+
+/* CTA form */
+.cta-section .form { max-width:720px; margin:22px auto 0; display:grid; gap:12px; }
+.form .form-actions { display:flex; gap:12px; align-items:center; justify-content:center; margin-top:8px; }
+
+/* responsive */
+@media (max-width: 900px) {
+  .product-hero { grid-template-columns:1fr; padding:90px 24px 40px; text-align:center; }
+  .hero-preview { order:2; }
+  .hero-ctas { justify-content:center; }
+  .section { padding:50px 24px; }
+}
+/* Platform preview image alignment */
+.hero-preview {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mock-window {
+  width: 100%;
+  max-width: 520px;
+  background: #07030f;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  overflow: hidden;
+}
+
+/*  IMPORTANT PART */
+.mock-window img {
+  display: block;          /* removes inline spacing issues */
+  width: 100%;             /* responsive */
+  height: auto;            /* keep aspect ratio */
+  object-fit: contain;     /* no cropping */
+}
+.mini-logos {
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+/* TRUST single image approach */
+.trust-section {
+  text-align: center;
+}
+
+.trust-section h3 {
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-soft);
+  margin-bottom: 28px;
+}
+
+/* single image wrapper */
+.trust-single {
+  display: flex;
+  justify-content: center;
+}
+
+/* the image itself */
+.trust-single img {
+  max-width: 620px;     
+  width: 100%;
+  height: auto;
+  opacity: 0.7;
+  filter: grayscale(100%);
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .trust-single img {
+    max-width: 360px;
+  }
+}
+
+/* 
+   PRODUCT CARD SYSTEM  Visual-only, safe */
+
+/* shared card look */
+.feature,
+.tile,
+.chart-card,
+.integration-list li {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.02)
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;              /* 👈 curved edges */
+  padding: 22px 24px;
+  transition:
+    transform 0.28s ease,
+    box-shadow 0.28s ease,
+    border-color 0.28s ease;
+}
+
+/* hover = lift + glow  */
+.feature:hover,
+.tile:hover,
+.chart-card:hover,
+.integration-list li:hover {
+  transform: translateY(-6px);
+  border-color: rgba(79,107,255,0.35);
+  box-shadow:
+    0 24px 60px rgba(79,107,255,0.22),
+    0 0 0 1px rgba(109,77,255,0.15);
+}
+
+/* typography tuning */
+.feature h3,
+.tile h4 {
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.feature p,
+.tile p {
+  color: var(--text-soft);
+  line-height: 1.5;
+}
+
+/*  INTEGRATION LIST — CARD STYLE */
+
+.integration-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+  gap: 18px;
+}
+
+.integration-list li {
+  list-style: none;
+}
+
+/*  ANALYTICS PLACEHOLDERS*/
+
+.chart-card {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-soft);
+  font-weight: 500;
+}
+
+/*  TRUST IMAGE  */
+
+.trust-single img {
+  border-radius: 12px;
+  background: rgba(255,255,255,0.04);
+  padding: 18px;
+}
+
+/* CTA FORM CARD FEEL */
+
+.cta-section .form {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0.02)
+  );
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 32px;
+}
+/* SUBTLE GRADIENT DEPTH (PRODUCT) */
+
+/* default product sections depth */
+.product-hero,
+.section,
+.product-nav,
+.cta-section {
+  position: relative;
+}
+
+/* soft gradient overlay */
+.product-hero::before,
+.section::before,
+.product-nav::before,
+.cta-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      800px at 15% 10%,
+      rgba(79,107,255,0.12),
+      transparent 60%
+    ),
+    radial-gradient(
+      900px at 85% 30%,
+      rgba(109,77,255,0.10),
+      transparent 65%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ensure content stays above gradient */
+.product-hero > *,
+.section > *,
+.product-nav > *,
+.cta-section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* alternate sections slightly darker for nice visuals and rhytm flow */
+.section.alt {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(255,255,255,0.02),
+      rgba(255,255,255,0.01)
+    );
+}
+.next-steps {
+  background: rgba(255,255,255,0.015);
+}
+
+.steps-grid {
+  margin-top: 32px;
+}
+
+.step-box {
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-soft);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-box:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 60px rgba(79,107,255,0.25);
+}
+
+.step-box h4 {
+  margin-bottom: 10px;
+}

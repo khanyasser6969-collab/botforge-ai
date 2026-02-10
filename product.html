@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Product • BOTFORGE.AI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- reuse homepage CSS first, then small product overrides -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="product.css">
+
+  <!-- simple font already in style.css; no extra libs -->
+</head>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+  (function(){
+    emailjs.init("4baYMxPqsERwq8yul"); // NOT service ID
+  })();
+</script>
+
+
+<body>
+
+  <!-- NAV: same markup your site uses to avoid CSS mismatch -->
+  <header class="navbar">
+    <div class="logo">BOTFORGE<span>.AI</span></div>
+    <nav id="nav">
+      <a href="index.html">Home</a>
+      <a href="product.html" class="active">Product</a>
+      <a href="price.html">Pricing</a>
+      <a href="use-cases.html" class="active">Use Cases</a>
+
+    </nav>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero product-hero">
+      <div class="hero-text">
+        <h1>BOTFORGE.AI — Platform for Conversational Automation</h1>
+        <p class="lead">
+          Build powerful chatbots, connect your systems, automate business workflows and measure impact — from a single control panel.
+        </p>
+        <div class="hero-ctas">
+          <a class="primary-btn" href="#contact">Request Demo</a>
+         
+        </div>
+      </div>
+
+      <!-- screenshot mock / preview -->
+      <div class="hero-preview" aria-hidden="true">
+        <div class="mock-window">
+          <div class="mock-toolbar">
+            <span></span><span></span><span></span>
+          </div>
+          <img src="platformpreview.png" alt="Platform preview (mock)" />
+        </div>
+        <div class="mini-logos" aria-hidden="true">
+          <!-- use real customer logos later -->
+          <img src="logo-placeholder-1.svg" alt="">
+          <img src="logo-placeholder-2.svg" alt="">
+          <img src="logo-placeholder-3.svg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- PILL NAV for product pillars -->
+    <section class="product-nav" id="overview">
+      <div class="nav-row">
+        <button class="pill" data-target="#product">Product</button>
+        <button class="pill" data-target="#chatbots">Chatbots</button>
+        <button class="pill" data-target="#integrations">Integrations</button>
+        <button class="pill" data-target="#automation">Automation</button>
+        <button class="pill" data-target="#analytics">Analytics</button>
+      </div>
+    </section>
+
+    <!-- PRODUCT SUMMARY -->
+    <section id="product" class="section">
+      <div class="section-inner">
+        <h2>Product</h2>
+        <p class="section-lead">A modular, enterprise-ready control plane for conversational AI — enable only the modules you need.</p>
+
+        <div class="grid feature-grid">
+          <article class="feature">
+            <h3>Unified Console</h3>
+            <p>Manage bots, rules, integrations and reports from one central place.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Roles & Security</h3>
+            <p>RBAC, SSO, logs and compliance controls for enterprise governance.</p>
+          </article>
+
+          <article class="feature">
+            <h3>Multi-tenant & Scale</h3>
+            <p>Deploy multiple brands/teams from the same account with clear separation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHATBOTS -->
+    <section id="chatbots" class="section alt">
+      <div class="section-inner">
+        <h2>Chatbots</h2>
+        <p class="section-lead">Conversational builders and pre-built flows for support, sales, and internal tools.</p>
+
+        <div class="grid">
+          <div class="tile">
+            <h4>Support Bots</h4>
+            <p>Automate FAQs, resolve common issues and create tickets when needed.</p>
+          </div>
+          <div class="tile">
+            <h4>Sales Bots</h4>
+            <p>Pre-qualify leads, book meetings and connect to CRM records.</p>
+          </div>
+          <div class="tile">
+            <h4>Internal Bots</h4>
+            <p>Employee IT/HR assistants that integrate with your systems.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTEGRATIONS -->
+    <section id="integrations" class="section">
+      <div class="section-inner">
+        <h2>Integrations</h2>
+        <p class="section-lead">Connect to the systems you already use (CRM, Helpdesk, eCommerce, data warehouses).</p>
+
+        <ul class="integration-list">
+          <li>CRM sync (Salesforce, HubSpot)</li>
+          <li>Messaging: WhatsApp, Messenger, SMS</li>
+          <li>Ticketing systems: Zendesk, Freshdesk</li>
+          <li>Custom REST APIs & webhooks</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- AUTOMATION -->
+    <section id="automation" class="section alt">
+      <div class="section-inner">
+        <h2>Automation</h2>
+        <p class="section-lead">Turn conversations into business outcomes with workflow triggers and no-code builders.</p>
+
+        <div class="grid">
+          <div class="tile">
+            <h4>Rules & Workflows</h4>
+            <p>Trigger actions, update records, and start human workflows.</p>
+          </div>
+          <div class="tile">
+            <h4>Low-code Actions</h4>
+            <p>Call APIs, run scripts, and orchestrate background processes.</p>
+          </div>
+          <div class="tile">
+            <h4>Escalation & SLA</h4>
+            <p>Enterprise-grade routing and SLA handling for escalations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANALYTICS -->
+    <section id="analytics" class="section">
+      <div class="section-inner">
+        <h2>Analytics</h2>
+        <p class="section-lead">Measure resolution, automation rate, CSAT, funnel conversion and ROI from one dashboard.</p>
+
+        <div class="analytics-grid">
+          <div class="chart-card">Conversation success rate</div>
+          <div class="chart-card">Automation rate & savings</div>
+          <div class="chart-card">Agent handoff metrics</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST / CUSTOMER LOGOS (inspired by enterprise sites) -->
+    <section class="section trust-section">
+  <div class="section-inner">
+    <h3>Trusted by</h3>
+
+    <div class="trust-single">
+      <img src="client.png" alt="Trusted clients">
+    </div>
+  </div>
+</section>
+
+
+    <!-- CONTACT / DEMO FORM -->
+<section id="contact" class="section cta-section">
+  <div class="section-inner">
+    <h2>Request a Demo</h2>
+    <p class="section-lead">
+      Tell us a little about your use case and we’ll contact you within 24 hours.
+    </p>
+
+    <form class="form" onsubmit="return demoSubmit(event)">
+  <input name="name" type="text" placeholder="Full name" required>
+  <input name="email" type="email" placeholder="Work email" required>
+  <input name="company" type="text" placeholder="Company (optional)">
+  <textarea name="notes" placeholder="Briefly describe your use case" rows="4"></textarea>
+
+  <div class="form-actions">
+    <button class="primary-btn" type="submit">Request Demo</button>
+  </div>
+</form>
+
+
+  </div>
+</section>
+
+  </main>
+<section class="section next-steps">
+  <div class="section-inner">
+    <h2>What happens next</h2>
+
+    <div class="grid steps-grid">
+      <div class="step-box">
+        <h4>1. Review</h4>
+        <p>We carefully review your requirements and use case.</p>
+      </div>
+
+      <div class="step-box">
+        <h4>2. Design</h4>
+        <p>We design a chatbot and automation setup tailored to your business.</p>
+      </div>
+
+      <div class="step-box">
+        <h4>3. Contact</h4>
+        <p>A solutions specialist will reach out within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- footer reuse from homepage -->
+  <footer class="footer">
+    <div class="footer-brand">
+      <h3>BOTFORGE<span>.AI</span></h3>
+      <p>Enterprise AI chatbot platform for modern businesses.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#chatbots">Chatbots</a>
+      <a href="#integrations">Integrations</a>
+      <a href="#automation">Automation</a>
+      <a href="#analytics">Analytics</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>Email: <a href="mailto:contact@botforge.ai">contact@botforge.ai</a></p>
+    </div>
+  </footer>
+
+  <div class="footer-bottom">© 2026 BOTFORGE.AI • All rights reserved</div>
+
+  <!-- small script: pill scroll + demo form placeholder -->
+  <script>
+/* ===============================
+   PILL NAV SCROLL
+================================ */
+document.querySelectorAll('.pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.querySelector(btn.dataset.target);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ===============================
+   DEMO FORM SUBMISSION
+   EmailJS + Thank You + Calendly
+================================ */
+function demoSubmit(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  // prevent double submit
+  submitBtn.disabled = true;
+  submitBtn.innerText = "Submitting...";
+
+  const data = {
+    name: form.name.value,
+    email: form.email.value,
+    company: form.company.value,
+    notes: form.notes.value
+  };
+
+  // Send BOTH emails
+  Promise.all([
+    // Admin notification
+    emailjs.send(
+      "service_196zvke",
+      "template_qxogdcq",
+      data
+    ),
+
+    // Customer auto-reply
+    emailjs.send(
+      "service_196zvke",
+      "template_79nwf64",
+      data
+    )
+  ])
+  .then(() => {
+    // Save flag so thankyou.html knows email is sent
+    sessionStorage.setItem("demoSubmitted", "true");
+
+    // Redirect to thank you page
+    window.location.href = "thankyou.html";
+  })
+  .catch(err => {
+    console.error("EmailJS error:", err);
+    alert("Something went wrong. Please try again.");
+    submitBtn.disabled = false;
+    submitBtn.innerText = "Request Demo";
+  });
+
+  return false;
+}
+</script>
+
+
+  
+</body>
+</html>
